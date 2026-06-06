@@ -1,0 +1,81 @@
+<meq version="1.0">
+	<rbmaterial name="ball_mat" nominalstaticfriction="0.7" nominaldynamicfriction="0.5" nominalrestitution="0.2"/>
+	<rbmaterial name="ground_mat" nominalstaticfriction="0.7" nominaldynamicfriction="0.5" nominalrestitution="0.2"/>
+	<rbspheregeometry name="sphere_geo" radius="0.05" />
+	<rbspheregeometry name="sphere_geo_0" radius="0.1" />
+	<rbspheregeometry name="sphere_geo_1" radius="0.12" />
+	<rbspheregeometry name="sphere_geo_2" radius="0.14" />
+
+	<rbconvexpolyhedrongeometry name="ground_geo">
+		<vertices>
+			-2 -0.1  2
+			2 -0.1  2
+			-2 -0.1 -2
+			2 -0.1 -2
+			-2  0.1  2
+			2  0.1  2
+			-2  0.1 -2
+			2  0.1 -2
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbconvexpolyhedrongeometry name="cliff_geo">
+		<vertices>
+			-0.5 -0.5  0.25
+			0.5 -0.5  0.25
+			-0.5 -0.5 -0.25
+			0.5 -0.5 -0.25
+			0.3  0.5  0.25
+			0.5  0.5  0.25
+			0.3 0.5 -0.25
+			0.5  0.5 -0.25
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+	
+	<rigidbody name="ground" dynamic="false" type="4">
+		<frame origin="0 0 0" rotation="0 0 0" />
+		<rbelement geometry="ground_geo" material="ground_mat"/>
+	</rigidbody>
+
+	<rigidbody name="cliff_0" dynamic="false" type="0">
+		<frame origin="-1.5 0.5 0" rotation="0 0 0" />
+		<rbelement geometry="cliff_geo" material="ground_mat" />
+	</rigidbody>
+
+	<rigidbody name="cliff_1" dynamic="false" type="0">
+		<frame origin="1.5 0.5 0" rotation="0 3.141 0" />
+		<rbelement geometry="cliff_geo" material="ground_mat" />
+	</rigidbody>
+
+	<rigidbody name="ball_0" dynamic="true" type="3" mass="1">
+		<frame origin="-0.5 2 0" rotation="0 0 0" />
+		<rbelement geometry="sphere_geo_0" material="ball_mat"/>
+	</rigidbody>
+
+	<rigidbody name="ball_1" dynamic="true" type="3" mass="2">
+		<frame origin="-0.5 3 0" rotation="0 0 0" />
+		<rbelement geometry="sphere_geo_1" material="ball_mat"/>
+	</rigidbody>
+
+	<rigidbody name="ball_2" dynamic="true" type="3" mass="5">
+		<frame origin="0 4 0" rotation="0 0 0" />
+		<rbelement geometry="sphere_geo_2" material="ball_mat"/>
+	</rigidbody>
+	
+</meq>

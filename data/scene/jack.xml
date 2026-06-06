@@ -1,0 +1,16 @@
+<meq version="1.0">
+	<rbmaterial name="/materials/jack" nominalstaticfriction="0.8" nominaldynamicfriction="0.7" nominalrestitution="0.1"/>
+	<rbboxgeometry name="/geometries/jack" corner="0.5 0.05 0.05"/>
+		
+	<rigidbody name="jack" dynamic="true" type="4" mass="100">
+		<rbelement geometry="/geometries/jack" material="/materials/jack">
+			<frame rotation="0 0 0"/>
+		</rbelement>
+		<rbelement geometry="/geometries/jack" material="/materials/jack">
+			<frame rotation="0 0 1.57"/>
+		</rbelement>
+		<rbelement geometry="/geometries/jack" material="/materials/jack">
+			<frame rotation="0 1.57 0"/>
+		</rbelement>
+	</rigidbody>
+</meq>

@@ -1,0 +1,239 @@
+<meq version="1.0">
+	<rbmaterial name="mat" nominalstaticfriction="1.0" nominaldynamicfriction="0.9" nominalrestitution="0.2"/>
+
+	<rbconvexpolyhedrongeometry name="longrod_geo">
+		<vertices>
+			-0.08 -0.5  0.08
+			 0.08 -0.5  0.08
+			-0.08 -0.5 -0.08
+			 0.08 -0.5 -0.08
+			-0.01  0.5  0.01
+			 0.01  0.5  0.01
+			-0.01  0.5 -0.01
+			 0.01  0.5 -0.01
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+	 	</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbboxgeometry name="rod_geo" corner="0.25 0.05 0.05"/>
+	
+	<rbconvexpolyhedrongeometry name="support_geo">
+		<vertices>
+			-0.05  -0.2  0.2
+			 0.05  -0.2  0.2
+			-0.05  -0.2 -0.2
+			 0.05  -0.2 -0.2
+			-0.1  0.2  0.1
+			 0.1  0.2  0.1
+			-0.1  0.2 -0.1
+			 0.1  0.2 -0.1
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbboxgeometry name="plate_geo" corner="1.5 0.1 2"/>
+
+	<rbboxgeometry name="ground_geo" corner="5 0.1 5"/>
+
+	<rbboxgeometry name="thin_geo" corner="0.2 0.02 0.2"/>
+
+	<rbconvexpolyhedrongeometry name="cyl_geo">
+		<vertices>
+			0.1091 -0.03 0
+			0.0545 -0.03 -0.1 
+			-0.0545 -0.03 -0.1
+			-0.1091 -0.03 0
+			-0.0545 -0.03 0.1
+			0.0545 -0.03 0.1
+			0.1091 0.03 0
+			0.0545 0.03 -0.1 
+			-0.0545 0.03 -0.1
+			-0.1091 0.03 0
+			-0.0545 0.03 0.1 
+			0.0545 0.03 0.1
+		</vertices>
+		<polygons>
+			1 0 5 4 3 2 -1
+			7 6 0 1 -1
+			8 7 1 2 -1
+			9 8 2 3 -1
+			10 9 3 4 -1
+			11 10 4 5 -1
+			6 11 5 0 -1
+			6 7 8 9 10 11 -1
+		</polygons>					       
+	</rbconvexpolyhedrongeometry>		
+	
+	<rigidbody name="ground" dynamic="false" type="0">
+		<rbelement geometry="plate_geo" material="mat">
+			<frame origin="1 0 0" rotation="0 0 0.5" />
+		</rbelement>
+		<rbelement geometry="plate_geo" material="mat">
+			<frame origin="-1 -1.5 0" rotation="0 0 -0.5" />
+		</rbelement>
+		<rbelement geometry="ground_geo" material="mat">
+			<frame origin="0 -3 0" rotation="0 0 0" />
+		</rbelement>
+	</rigidbody>
+
+	<rigidbody name="support" dynamic="true" active="true" type="2" mass="5">
+		<frame origin="0 1 0" rotation="0 0 0" />
+		<rbelement geometry="support_geo" material="mat"/>
+	</rigidbody>
+	
+	<rigidbody ref="support" type="2">
+		<frame origin="1 2 0" rotation="0 2 0" />
+	</rigidbody>
+	<rigidbody ref="support" type="2">
+		<frame origin="0 2 -1" rotation="1 0 0" />
+	</rigidbody>
+	<rigidbody ref="support" type="2">
+		<frame origin="-1 2 -1" rotation="0 0 1" />
+	</rigidbody>
+	<rigidbody ref="support" type="2">
+		<frame origin="0.5 2 0" rotation="0 2 0" />
+	</rigidbody>
+	<rigidbody ref="support" type="2">
+		<frame origin="0 2 0.5" rotation="1 0 0" />
+	</rigidbody>
+	<rigidbody ref="support" type="2">
+		<frame origin="0.5 2 -0.5" rotation="0 0 1" />
+	</rigidbody>
+
+	<rigidbody name="rod" dynamic="true" active="true" type="4" mass="1"> 
+		<frame origin="0 3 0" rotation="0 0 0" />
+		<rbelement geometry="rod_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0.5 3 -0.5" rotation="0 0 1" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="-0.5 3 -0.5" rotation="0 1 1" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="-0.5 3 0.5" rotation="0 2 2" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0 3 0.5" rotation="0 2 1" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0 3 -0.5" rotation="2 1 1" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0.5 3 0" rotation="2 1 0" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0.5 3 0" rotation="0 1 2" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0.5 3 1" rotation="0 2 1" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0.5 4 -0.5" rotation="2 0 1" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0.5 3.5 -0.5" rotation="0 0 1" />
+	</rigidbody>
+	<rigidbody ref="rod" type="4">
+		<frame origin="0.5 3.5 0.5" rotation="0 1 0" />
+	</rigidbody>
+
+	<rigidbody name="longrod" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 4 1" rotation="0 0 0" />
+		<rbelement geometry="longrod_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody ref="longrod" type="4">
+		<frame origin="0.5 4.5 0.5" rotation="0 1 0" />
+	</rigidbody>
+	<rigidbody ref="longrod" type="4">
+		<frame origin="-0.5 4.5 0.5" rotation="2 1 0" />
+	</rigidbody>
+	<rigidbody ref="longrod" type="4">
+		<frame origin="0.5 4.5 -0.5" rotation="0 1 1" />
+	</rigidbody>
+	<rigidbody ref="longrod" type="4">
+		<frame origin="-0.5 4.5 -0.5" rotation="0 1 2" />
+	</rigidbody>
+	<rigidbody ref="longrod" type="4">
+		<frame origin="0.7 3.5 0.5" rotation="0 1 0" />
+	</rigidbody>
+	<rigidbody ref="longrod" type="4">
+		<frame origin="-0.5 5.5 0.5" rotation="2 1 0" />
+	</rigidbody>
+	<rigidbody ref="longrod" type="4">
+		<frame origin="0.5 4.5 -0.5" rotation="0 1 2" />
+	</rigidbody>
+
+	<rigidbody name="cyl" dynamic="true" active="true" type="6" mass="1">
+		<frame origin="0 3 1" rotation="0 0 0" />
+		<rbelement geometry="cyl_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody ref="cyl" type="6">
+		<frame origin="1.5 1.5 0.5" rotation="1.509 0 0" />
+	</rigidbody>
+	<rigidbody ref="cyl" type="6">
+		<frame origin="1.5 1.2 0.2" rotation="1.109 0 0" />
+	</rigidbody>
+	<rigidbody ref="cyl" type="6">
+		<frame origin="1.5 1.3 0.8" rotation="1.809 0 0" />
+	</rigidbody>
+	<rigidbody ref="cyl" type="6">
+		<frame origin="1.5 1.4 0.8" rotation="1.709 0 0" />
+	</rigidbody>
+	<rigidbody ref="cyl" type="6">
+		<frame origin="1.5 1.2 -0.5" rotation="1.609 0 0" />
+	</rigidbody>
+	<rigidbody ref="cyl" type="6">
+		<frame origin="1.5 1.3 -0.2" rotation="1.409 0 0" />
+	</rigidbody>
+	<rigidbody ref="cyl" type="6">
+		<frame origin="1.5 1.5 -0.8" rotation="1.309 0 0" />
+	</rigidbody>
+
+	<rigidbody name="thin" dynamic="true" active="true" type="8" mass="1">
+		<frame origin="1 1 1" rotation="0 0 0" />
+		<rbelement geometry="thin_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.1 1" rotation="0 1 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.2 1" rotation="0 0 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.3 1" rotation="0 1 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.4 1" rotation="0 0 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.5 1" rotation="0 1 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.6 1" rotation="0 0 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.7 1" rotation="0 1 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.8 1" rotation="0 0 0" />
+	</rigidbody>
+	<rigidbody ref="thin" type="8">
+		<frame origin="1 1.9 1" rotation="0 1 0" />
+	</rigidbody>
+
+</meq>

@@ -1,0 +1,53 @@
+<meq version="1.0">
+	<rbmaterial name="/materials/house" nominalstaticfriction="0.8" nominaldynamicfriction="0.7" nominalrestitution="0.1"/>
+	<rbconvexpolyhedrongeometry name="/geometries/house">
+		<vertices>
+			-2 -1  1.5
+			 2 -1  1.5
+			-2 -1 -1.5
+			 2 -1 -1.5
+			-2  1  1.5
+			 2  1  1.5
+			-2  1 -1.5
+			 2  1 -1.5
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+	<rbconvexpolyhedrongeometry name="/geometries/roof">
+		<vertices>
+			-2.2 -0.5  1.8
+			 2.2 -0.5  1.8
+			-2.2 -0.5 -1.8
+			 2.2 -0.5 -1.8
+			-1.5  0.5  1
+			 1.5  0.5  1
+			-1.5  0.5 -1
+			 1.5  0.5 -1
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+		
+	<rigidbody name="house" dynamic="false" type="6">
+		<frame origin="0 1 0" rotation="0 0 0" />
+		<rbelement geometry="/geometries/house" material="/materials/house">
+			<frame origin="0 0 0"/>
+		</rbelement>
+		<rbelement geometry="/geometries/roof" material="/materials/house">
+			<frame origin="0 1.5 0"/>
+		</rbelement>
+	</rigidbody>
+</meq>

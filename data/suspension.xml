@@ -1,0 +1,114 @@
+<meq version="1.0">
+	<rbmaterial name="mat" nominalstaticfriction="0.95" nominaldynamicfriction="0.9" nominalrestitution="0.05"/>
+
+	<rbboxgeometry name="ground_geo" corner="5 0.1 5"/>
+
+	<rbboxgeometry name="plate_geo" corner="0.2 0.02 0.3"/>
+
+	<rbboxgeometry name="stick_geo" corner="0.02 0.1 0.02"/>
+
+	<rbconvexpolyhedrongeometry name="base_geo">
+		<vertices>
+			-0.1 -0.02  0.1
+			 0.1 -0.02  0.1
+			-0.1 -0.02 -0.1
+			 0.1 -0.02 -0.1
+			-0.07  0.1  0.05
+			 0.07  0.1  0.05
+			-0.07  0.1 -0.05
+			 0.07  0.1 -0.05
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbboxgeometry name="lowerarm_geo" corner="0.04 0.3 0.02"/>
+
+	<rbspheregeometry name="wheel_geo" radius="0.1"/>
+	
+	<rigidbody name="ground" dynamic="false" type="0">
+		<rbelement geometry="ground_geo" material="mat">
+			<frame origin="0 -0.1 0" rotation="0 0 0" />
+		</rbelement>
+	</rigidbody>	
+
+	<rigidbody name="plate" dynamic="true" type="0" mass="2">
+		<frame origin="0 0.5 0" rotation="0 0 0" />
+		<rbelement geometry="plate_geo" material="mat">
+		</rbelement>
+	</rigidbody>	
+	<rigidbody name="stick1" dynamic="true" type="0" mass="0.1">
+		<frame origin="-0.22 0.4 0.3" rotation="0 0 0" />
+		<rbelement geometry="stick_geo" material="mat"/>
+	</rigidbody>	
+	<rigidbody name="stick2" dynamic="true" type="0" mass="0.1">
+		<frame origin="-0.22 0.4 -0.3" rotation="0 0 0" />
+		<rbelement geometry="stick_geo" material="mat"/>
+	</rigidbody>	
+	<rigidbody name="stick3" dynamic="true" type="0" mass="0.1">
+		<frame origin="0.22 0.4 -0.3" rotation="0 0 0" />
+		<rbelement geometry="stick_geo" material="mat"/>
+	</rigidbody>	
+	<rigidbody name="stick4" dynamic="true" type="0" mass="0.1">
+		<frame origin="0.22 0.4 0.3" rotation="0 0 0" />
+		<rbelement geometry="stick_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="wheel1" dynamic="true" type="0" mass="0.3">
+		<frame origin="-0.22 0.3 0.3" rotation="0 0 0" />
+		<rbelement geometry="wheel_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="wheel2" dynamic="true" type="0" mass="0.3">
+		<frame origin="-0.22 0.3 -0.3" rotation="0 0 0" />
+		<rbelement geometry="wheel_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="wheel3" dynamic="true" type="0" mass="0.3">
+		<frame origin="0.22 0.3 -0.3" rotation="0 0 0" />
+		<rbelement geometry="wheel_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="wheel4" dynamic="true" type="0" mass="0.3">
+		<frame origin="0.22 0.3 0.3" rotation="0 0 0" />
+		<rbelement geometry="wheel_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="base" dynamic="true" type="0" mass="1">
+		<frame origin="0 0.52 0" rotation="0 0 0" />
+		<rbelement geometry="base_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="lowerarm" dynamic="true" type="0" mass="0.5">
+		<frame origin="0 0.9 0" rotation="0 0 0" />
+		<rbelement geometry="lowerarm_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="upperarm" dynamic="true" type="0" mass="0.5">
+		<frame origin="0 1.2 0.3" rotation="1.507 0 0" />
+		<rbelement geometry="lowerarm_geo" material="mat"/>
+	</rigidbody>
+	
+	<rbprismaticjoint body1="plate" body2="stick1" point="-0.22 0.4 0.3" axis="0 1 0"/>
+	<rbprismaticjoint body1="plate" body2="stick2" point="-0.22 0.4 -0.3" axis="0 1 0"/>
+	<rbprismaticjoint body1="plate" body2="stick3" point="0.22 0.4 -0.3" axis="0 1 0"/>
+	<rbprismaticjoint body1="plate" body2="stick4" point="0.22 0.4 0.3" axis="0 1 0"/>
+	<rblinearjointlimit body1="plate" body2="stick1" point1="-0.22 0.4 0.3" point2="-0.22 0.4 0.3" maxdistance="0.1"/>
+	<rblinearjointlimit body1="plate" body2="stick2" point1="-0.22 0.4 -0.3" point2="-0.22 0.4 -0.3" maxdistance="0.1"/>
+	<rblinearjointlimit body1="plate" body2="stick3" point1="0.22 0.4 -0.3" point2="0.22 0.4 -0.3" maxdistance="0.1"/>
+	<rblinearjointlimit body1="plate" body2="stick4" point1="0.22 0.4 0.3" point2="0.22 0.4 0.3" maxdistance="0.1"/>
+	<rbspringdamper body1="plate" body2="stick1" point1="-0.22 0.4 0.3" point2="-0.22 0.4 0.3" k="500" d="20"/>
+	<rbspringdamper body1="plate" body2="stick2" point1="-0.22 0.4 -0.3" point2="-0.22 0.4 -0.3" k="500" d="20"/>
+	<rbspringdamper body1="plate" body2="stick3" point1="0.22 0.4 -0.3" point2="0.22 0.4 -0.3" k="500" d="20"/>
+	<rbspringdamper body1="plate" body2="stick4" point1="0.22 0.4 0.3" point2="0.22 0.4 0.3" k="500" d="20"/>
+	<rbhingejoint body1="stick1" body2="wheel1" point="-0.22 0.3 0.3" axis="1 0 0"/>
+	<rbhingejoint body1="stick2" body2="wheel2" point="-0.22 0.3 -0.3" axis="1 0 0"/>
+	<rbhingejoint body1="stick3" body2="wheel3" point="0.22 0.3 -0.3" axis="1 0 0"/>
+	<rbhingejoint body1="stick4" body2="wheel4" point="0.22 0.3 0.3" axis="1 0 0"/>
+
+	<rbhingejoint body1="plate" body2="base" point="0 0.5 0" axis="0 1 0"/>
+	<rbhingejoint body1="base" body2="lowerarm" point="0 0.5 0" axis="1 0 0"/>
+	<rbhingejoint body1="lowerarm" body2="upperarm" point="0 1.2 0" axis="1 0 0"/>
+	<rbangularjointlimit body1="base" body2="lowerarm" axis1="0 1 0" axis2="0 1 0" maxangle="0.3"/>
+	<rbangularjointlimit body1="lowerarm" body2="upperarm" axis1="0 0 1" axis2="0 0 1" maxangle="0.3"/>
+</meq>

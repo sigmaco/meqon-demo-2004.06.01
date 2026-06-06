@@ -1,0 +1,70 @@
+<meq version="1.0">
+	<rbmaterial name="mat" nominalstaticfriction="1.0" nominaldynamicfriction="0.9" nominalrestitution="0.2"/>
+
+	<rbboxgeometry name="ground_geo" corner="5 1 5"/>
+
+	<rbboxgeometry name="box_geo" corner="0.5 0.15 0.3"/>
+	<rbboxgeometry name="cube_geo" corner="0.5 0.5 0.5"/>
+	
+	<rbspheregeometry name="sphere_geo" radius="0.4"/>
+	
+	<rigidbody name="ground" dynamic="false" type="0">
+		<frame origin="1 -1 0"/>
+		<rbelement geometry="ground_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="sphere" dynamic="true" active="true" type="4" mass="5">
+		<frame origin="0 1 3"/>
+		<rbelement geometry="sphere_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box1" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 0.4 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box2" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 0.8 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box3" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 1.2 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box4" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 1.6 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box5" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 2.0 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box6" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 2.4 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box7" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 2.8 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box8" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 3.2 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="box9" dynamic="true" active="true" type="4" mass="1">
+		<frame origin="0 3.6 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="cube1" dynamic="true" active="true" type="4" mass="20">
+		<frame origin="2 0.7 1"/>
+		<rbelement geometry="cube_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="cube1" dynamic="true" active="true" type="4" mass="20">
+		<frame origin="2 1.95 1" rotation="0 1.8 0"/>
+		<rbelement geometry="cube_geo" material="mat"/>
+	</rigidbody>
+	<rigidbody name="cube1" dynamic="true" active="true" type="4" mass="20">
+		<frame origin="2 3.2 1" rotation="0 1 0"/>
+		<rbelement geometry="cube_geo" material="mat"/>
+	</rigidbody>
+</meq>

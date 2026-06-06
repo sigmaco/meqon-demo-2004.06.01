@@ -1,0 +1,62 @@
+<meq version="1.0">
+	<rbmaterial name="Physics - Wood" nominalstaticfriction="0.84" nominaldynamicfriction="0.72" nominalrestitution="0.07"/>
+
+	<rbconvexpolyhedrongeometry name="Box17">
+		<vertices>
+			-0.75 0.75 0
+			-0.75 -0.75 0
+			-0.75 -0.75 1.5
+			-0.75 0.75 1.5
+			0.75 0.75 1.5
+			0.75 0.75 0
+			0.75 -0.75 0
+			0.75 -0.75 1.5
+		</vertices>
+		<polygons>
+			0 1 2 3 -1
+			4 5 0 3 -1
+			6 5 4 7 -1
+			7 2 1 6 -1
+			4 3 2 7 -1
+			5 6 1 0 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rigidbody name="Rigid body12" dynamic="true" active="true" mass="200" type="51">
+		<frame origin="-2.69775 2.49827 -0.154567" rotation="0 0 0"/>
+		<rbelement geometry="Box17" material="Physics - Wood">
+			<frame origin="2.38419e-006 -0.747146 0.0653669" rotation="-1.27319 1.27319 1.16666"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body13" dynamic="true" active="true" mass="200" type="51">
+		<frame origin="-0.645071 2.50113 -0.0892017" rotation="0 0 0"/>
+		<rbelement geometry="Box17" material="Physics - Wood">
+			<frame origin="0 -0.75 0" rotation="-1.2492 1.14468 1.14468"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body14" dynamic="true" active="true" mass="200" type="51">
+		<frame origin="1.40761 2.50113 -0.0891999" rotation="0 0 0"/>
+		<rbelement geometry="Box17" material="Physics - Wood">
+			<frame origin="0 -0.75 0" rotation="-1.12154 1.3366 1.3366"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body15" dynamic="true" active="true" mass="200" type="51">
+		<frame origin="1.40761 0.858414 -0.0891999" rotation="0 0 0"/>
+		<rbelement geometry="Box17" material="Physics - Wood">
+			<frame origin="0 -0.75 0" rotation="-1.48219 0.613943 0.613943"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body16" dynamic="true" active="true" mass="200" type="51">
+		<frame origin="-0.645071 0.858414 -0.0892017" rotation="0 0 0"/>
+		<rbelement geometry="Box17" material="Physics - Wood">
+			<frame origin="0 -0.75 0" rotation="-1.16666 1.27319 1.27319"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body17" dynamic="true" active="true" mass="200" type="51">
+		<frame origin="-2.69775 0.858414 -0.0891996" rotation="0 0 0"/>
+		<rbelement geometry="Box17" material="Physics - Wood">
+			<frame origin="0 -0.75 0" rotation="-1.2492 1.14468 1.14468"/>
+		</rbelement>
+	</rigidbody>
+
+</meq>

@@ -1,0 +1,84 @@
+<meq version="1.0">
+	 <character name="character" framestate="internal" elementbinding="manual" material="skin" mass="80.0">
+		<bone name="pelvis" radius="0.15" element="body">
+			<frame origin="0 5 0" rotation="0 0 1.57"/>			
+
+			<bone name="spine" radius="0.15" element="body" firstchild="true" simulated="true">
+				<frame origin="0.15 0 0" rotation="0 0 0"/>
+				<balljoint axis="1 0 0" coneangle="0.7" twistangle="0.7" damping="10"/>
+				
+				<terminator position="0.20 0 0"/>
+				
+				<bone name="head" radius="0.1" element="body" mass="6" simulated="true">
+					<frame origin="0.4 0 0" rotation="0 0 0"/>
+					<balljoint axis="1 0 0" coneangle="0.5236" twistangle="0.5726" damping="10"/>
+						
+					<terminator position="0.15 0 0"/>
+				</bone>				 
+						
+				<bone name="leftupperarm" radius="0.07" element="left arm" simulated="true">
+					<frame origin="0.2 -0.20 0" rotation="3.1416 0 0" rotation="0 0 -1.5708"/>
+					<balljoint axis="-0.4 -1 0.5" coneangle="1.5" twistangle="1" damping="10"/>
+					
+					<bone name="leftlowerarm" radius="0.06" element="left arm">
+						<frame origin="0.30 0 0" rotation="0 0 0"/>
+						<hingejoint axis="0 1 0" hingemax="2.5" hingemin="0" damping="5"/>
+						
+						<terminator position="0.30 0 0"/>
+					</bone>
+				</bone>
+				
+				<bone name="rightupperarm" radius="0.07" element="right arm">
+					<frame origin="0.2 0.2 0" rotation="0 0 1.5708"/>
+					<balljoint axis="-0.4 1 0.5" coneangle="1.5" twistangle="1" damping="10"/>
+					
+					<bone name="rightlowerarm" radius="0.06" element="right arm">
+						<frame origin="0.30 0 0" rotation="0 0 0"/>
+						<hingejoint axis="0 -1 0" hingemax="2.5" hingemin="0" damping="5"/>
+						
+						<terminator position="0.30 0 0"/>
+					</bone>
+				</bone>
+				
+			</bone>
+
+			<bone name="leftupperleg" radius="0.1" element="left leg">
+				<frame origin="-0.1 -0.10 0" rotation="0 0 -3.0"/>
+				<balljoint axis="-1 0 1" coneangle="1.0" twistangle="0.7854" damping="10"/>
+				
+				<bone name="leftlowerleg" radius="0.08" element="left leg">
+					<frame origin="0.40 0 0" rotation="0 0 0"/>
+					<hingejoint axis="0 1 0" hingemax="2" hingemin="0" damping="5"/>
+					
+					<bone name="leftfoot" radius="0.06" element="left leg" damping="1">
+						<frame origin="0.40 0 0" rotation="0 -1.5708 0"/>
+						<hingejoint axis="0 1 0" hingemax="-1" hingemin="-2"/>
+						
+						<terminator position="0.20 0 0"/>
+					</bone>
+
+					<terminator position="0.37 0 0"/>
+				</bone>
+			</bone>
+			
+			<bone name="rightupperleg" radius="0.1" element="right leg">
+				<frame origin="-0.1 0.10 0" rotation="0 0 3.0"/>
+				<balljoint axis="-1 0 1" coneangle="1.0" twistangle="0.7854" damping="10"/>
+				
+				<bone name="rightlowerleg" radius="0.08" element="right leg">
+					<frame origin="0.40 0 0" rotation="0 0 0"/>
+					<hingejoint axis="0 1 0" hingemax="2" hingemin="0" damping="5"/>
+					
+					<bone name="rightfoot" radius="0.06" element="right leg">
+						<frame origin="0.40 0 0" rotation="0 -1.5708 0"/>
+						<hingejoint axis="0 1 0" hingemax="-1" hingemin="-2" damping="1"/>
+						
+						<terminator position="0.20 0 0"/>
+					</bone>
+					
+					<terminator position="0.37 0 0"/>
+				</bone> 
+			</bone> 
+		</bone>
+	</character>
+</meq>

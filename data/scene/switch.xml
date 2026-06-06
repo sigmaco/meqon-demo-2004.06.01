@@ -1,0 +1,100 @@
+<meq version="1.0">
+	<rbmaterial name="/materials/switch" nominalstaticfriction="0.8" nominaldynamicfriction="0.7" nominalrestitution="0.1"/>
+	<rbconvexpolyhedrongeometry name="/geometries/switch/long">
+		<vertices>
+			-0.5 -0.05  0.05
+			 0.5 -0.02  0.02
+			-0.5 -0.05 -0.05
+			 0.5 -0.02 -0.02
+			-0.5  0.05  0.05
+			 0.5  0.02  0.02
+			-0.5  0.05 -0.05
+			 0.5  0.02 -0.02
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+	<rbconvexpolyhedrongeometry name="/geometries/switch/support">
+		<vertices>
+			-0.1 -0.4  0.05
+			 0.1 -0.4  0.05
+			-0.1 -0.4 -0.05
+			 0.1 -0.4 -0.05
+			-0.05  0.4  0.05
+			 0.05  0.4  0.05
+			-0.05  0.4 -0.05
+			 0.05  0.4 -0.05
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+	<rbconvexpolyhedrongeometry name="/geometries/switch/plate">
+		<vertices>
+			-0.1 -0.02  0.1
+			 0.1 -0.02  0.1
+			-0.1 -0.02 -0.1
+			 0.1 -0.02 -0.1
+			-0.1  0.02  0.1
+			 0.1  0.02  0.1
+			-0.1  0.02 -0.1
+			 0.1  0.02 -0.1
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+	<rbconvexpolyhedrongeometry name="/geometries/switch/top">
+		<vertices>
+			-0.01 -0.2  0.01
+			 0.01 -0.2  0.01
+			-0.01 -0.2 -0.01
+			 0.01 -0.2 -0.01
+			-0.05  0.1  0.05
+			 0.05  0.1  0.05
+			-0.05  0.1 -0.05
+			 0.05  0.1 -0.05
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+		
+	<rigidbody name="switch/support" dynamic="false" type="2">
+		<rbelement geometry="/geometries/switch/support" material="/materials/switch"/>
+	</rigidbody>
+	<rigidbody name="switch/plate" dynamic="false" type="2">
+		<frame origin="0.95 0 0"/>
+		<rbelement geometry="/geometries/switch/plate" material="/materials/switch"/>
+	</rigidbody>
+	<rigidbody name="switch/arm" dynamic="true" type="2" mass="20">
+		<frame origin="0.5 0.4 0"/>
+		<rbelement geometry="/geometries/switch/long" material="/materials/switch"/>
+		<rbelement geometry="/geometries/switch/top" material="/materials/switch">
+			<frame origin="0.5 0 0"/>
+		</rbelement>
+	</rigidbody>
+	<rbangularspringdamper name="switch/sd" body1="switch/support" body2="switch/arm" axis1="0 1 0" axis2="0 1 0" k="10000" d="20"/>
+	<rbhingejoint name="switch/hinge" body1="switch/support" body2="switch/arm" point="0 0.4 0" axis="0 0 1"/>
+</meq>
