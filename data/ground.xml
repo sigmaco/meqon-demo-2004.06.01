@@ -1,0 +1,8 @@
+<meq version="1.0">
+	<rbmaterial name="mat" nominalstaticfriction="0.8" nominaldynamicfriction="0.7" nominalrestitution="0.1"/>
+	<rbboxgeometry name="ground_geo" corner="2 0.1 2"/>
+	<rigidbody name="ground" dynamic="false" type="2">
+		<frame origin="0 -0.1 0" rotation="0 0 0" />
+		<rbelement geometry="ground_geo" material="mat"/>
+	</rigidbody>
+</meq>

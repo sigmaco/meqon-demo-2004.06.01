@@ -1,0 +1,74 @@
+<meq version="1.0">
+	<rbmaterial name="Physics - BarrelMat" nominalstaticfriction="0.8" nominaldynamicfriction="0.7" nominalrestitution="0.16"/>
+
+	<rbconvexpolyhedrongeometry name="Cylinder05">
+		<vertices>
+			0.4 0 1
+			0.282843 0.282843 1
+			-1.74846e-008 0.4 1
+			-0.282843 0.282843 1
+			-0.4 -3.49691e-008 1
+			-0.282843 -0.282843 1
+			5.24537e-008 -0.4 1
+			0.282843 -0.282843 1
+			0.4 0 0
+			0.282843 -0.282843 0
+			5.24537e-008 -0.4 0
+			-0.282843 -0.282843 0
+			-0.4 -3.49691e-008 0
+			-0.282843 0.282843 0
+			-1.74846e-008 0.4 0
+			0.282843 0.282843 0
+		</vertices>
+		<polygons>
+			0 1 2 3 4 5 6 7 -1
+			8 0 7 9 -1
+			9 7 6 10 -1
+			10 6 5 11 -1
+			11 5 4 12 -1
+			12 4 3 13 -1
+			14 13 3 2 -1
+			15 14 2 1 -1
+			15 1 0 8 -1
+			8 9 10 11 12 13 14 15 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rigidbody name="Rigid body01" dynamic="true" active="false" mass="260">
+		<frame origin="0.870083 1.51095 0.0728759" rotation="0 0 0"/>
+		<rbelement geometry="Cylinder05" material="Physics - BarrelMat">
+			<frame origin="0.0198062 -0.5 0" rotation="-1.67714e-007 2.22144 2.22144"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body02" dynamic="true" active="false" mass="260">
+		<frame origin="0.0286761 1.51095 0.110545" rotation="0 0 0"/>
+		<rbelement geometry="Cylinder05" material="Physics - BarrelMat">
+			<frame origin="0.0198062 -0.5 0" rotation="-1.67714e-007 2.22144 2.22144"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body03" dynamic="true" active="false" mass="260">
+		<frame origin="-0.81273 1.51095 -0.00139556" rotation="0 0 0"/>
+		<rbelement geometry="Cylinder05" material="Physics - BarrelMat">
+			<frame origin="0.0198062 -0.5 3.0268e-009" rotation="-1.67714e-007 2.22144 2.22144"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body04" dynamic="true" active="false" mass="260">
+		<frame origin="-0.81273 0.5 0.0484744" rotation="0 0 0"/>
+		<rbelement geometry="Cylinder05" material="Physics - BarrelMat">
+			<frame origin="-0.0198062 -0.5 0" rotation="-1.5708 0 0"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body05" dynamic="true" active="false" mass="260">
+		<frame origin="0.0286762 0.5 0.0108052" rotation="0 0 0"/>
+		<rbelement geometry="Cylinder05" material="Physics - BarrelMat">
+			<frame origin="-0.0198062 -0.5 0" rotation="-1.5708 0 0"/>
+		</rbelement>
+	</rigidbody>
+	<rigidbody name="Rigid body06" dynamic="true" active="false" mass="260">
+		<frame origin="0.870083 0.5 0.122746" rotation="0 0 0"/>
+		<rbelement geometry="Cylinder05" material="Physics - BarrelMat">
+			<frame origin="-0.0198062 -0.5 7.45058e-009" rotation="-1.5708 0 0"/>
+		</rbelement>
+	</rigidbody>
+
+</meq>

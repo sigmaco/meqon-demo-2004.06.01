@@ -1,0 +1,213 @@
+<meq version="1.0">
+	<rbmaterial name="ball_mat" nominalstaticfriction="0.2" nominaldynamicfriction="0.1" nominalrestitution="0.1"/>
+	<rbmaterial name="piston_mat" nominalstaticfriction="0.2" nominaldynamicfriction="0.1" nominalrestitution="0.1"/>
+	
+	<rbconvexpolyhedrongeometry name="box">
+		<vertices>
+			-1 -1  1
+			 1 -1  1
+			-1 -1 -1
+			 1 -1 -1
+			-1  1  1
+			 1  1  1
+			-1  1 -1
+			 1  1 -1
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbconvexpolyhedrongeometry name="table_geo">
+		<vertices>
+			-1.5 -0.1  1
+			 1.5 -0.1  1
+			-1.5 -0.1 -1
+			 1.5 -0.1 -1
+			-1.5  0  1
+			 1.5  0  1
+			-1.5  0 -1
+			 1.5  0 -1
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbconvexpolyhedrongeometry name="support_geo">
+		<vertices>
+			-0.05  0  0.5
+			 0.05  0  0.5
+			-0.05  0 -0.5
+			 0.05  0 -0.5
+			-0.05  1  0.1
+			 0.05  1  0.1
+			-0.05  1 -0.1
+			 0.05  1 -0.1
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbconvexpolyhedrongeometry name="paddle_geo">
+		<vertices>
+			-0.25 -0.8  0.05
+			 0.25 -0.8  0.05
+			-0.25 -0.8 -0.05
+			 0.25 -0.8 -0.05
+			-0.25  0.8  0.05
+			 0.25  0.8  0.05
+			-0.25  0.8 -0.05
+			 0.25  0.8 -0.05
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbconvexpolyhedrongeometry name="long_vertical_rod_geo">
+		<vertices>
+			-0.05 -0.8  0.05
+			 0.05 -0.8  0.05
+			-0.05 -0.8 -0.05
+			 0.05 -0.8 -0.05
+			-0.05  0.8  0.05
+			 0.05  0.8  0.05
+			-0.05  0.8 -0.05
+			 0.05  0.8 -0.05
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbconvexpolyhedrongeometry name="horizontal_rod_geo">
+		<vertices>
+			-0.25 -0.05  0.05
+			 0.25 -0.05  0.05
+			-0.25 -0.05 -0.05
+			 0.25 -0.05 -0.05
+			-0.25  0.05  0.05
+			 0.25  0.05  0.05
+			-0.25  0.05 -0.05
+			 0.25  0.05 -0.05
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+	<rbconvexpolyhedrongeometry name="piston_geo">
+		<vertices>
+			-0.15 -0.2  0.15
+			 0.15 -0.2  0.15
+			-0.15 -0.2 -0.15
+			 0.15 -0.2 -0.15
+			-0.15  0.2  0.15
+			 0.15  0.2  0.15
+			-0.15  0.2 -0.15
+			 0.15  0.2 -0.15
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>
+
+		
+	<rigidbody name="block" dynamic="false" type="3">
+		<frame origin="0 0 0" rotation="0 0 0" />
+		<rbelement geometry="table_geo" material="piston_mat"/>
+		<rbelement geometry="support_geo" material="piston_mat">
+			<frame origin="-1 0 0" rotation="0 0 0" />
+		</rbelement>
+		<rbelement geometry="support_geo" material="piston_mat">
+			<frame origin="1 0 0" rotation="0 0 0" />
+		</rbelement>
+	</rigidbody>
+
+	<rigidbody name="crank_shaft" dynamic="true" active="true" mass="5">
+		<frame origin="0 1 0" rotation="0 0 0" />
+		<rbelement geometry="paddle_geo" material="piston_mat">
+			<frame origin="-0.6 0 0" rotation="0 0 0" />
+		</rbelement>
+		<rbelement geometry="paddle_geo" material="piston_mat">
+			<frame origin="-0.6 0 0" rotation="1.570796 0 0" />
+		</rbelement>
+		<rbelement geometry="long_vertical_rod_geo" material="piston_mat">
+			<frame origin="0.2 0 0" rotation="0 0 0" />
+		</rbelement>
+		<rbelement geometry="horizontal_rod_geo" material="piston_mat">
+			<frame origin="-0.1 -0.75 0" rotation="0 0 0" />
+		</rbelement>
+		<rbelement geometry="long_vertical_rod_geo" material="piston_mat">
+			<frame origin="0.8 0 0" rotation="0 0 0" />
+		</rbelement>
+		<rbelement geometry="horizontal_rod_geo" material="piston_mat">
+			<frame origin="0.5 0.75 0" rotation="0 0 0" />
+		</rbelement>
+	</rigidbody>
+
+	<rigidbody name="piston_01_rod" dynamic="true" active="true" mass="0.2">
+		<frame origin="-0.1 1 0" rotation="0 0 0" />
+		<rbelement geometry="long_vertical_rod_geo" material="piston_mat"/>
+	</rigidbody>
+
+	<rigidbody name="piston_01" dynamic="true" active="true" mass="2">
+		<frame origin="-0.1 2.0 0" rotation="0 0 0" />
+		<rbelement geometry="piston_geo" material="piston_mat"/>
+	</rigidbody>
+
+	<rigidbody name="piston_02_rod" dynamic="true" active="true" mass="0.2">
+		<frame origin="0.5 2.6 0" rotation="0 0 0" />
+		<rbelement geometry="long_vertical_rod_geo" material="piston_mat"/>
+	</rigidbody>
+
+	<rigidbody name="piston_02" dynamic="true" active="true" mass="2">
+		<frame origin="0.5 3.6 0" rotation="0 0 0" />
+		<rbelement geometry="piston_geo" material="piston_mat"/>
+	</rigidbody>
+
+	<rbhingejoint name="hinge_joint_01" body1="block" body2="crank_shaft" point="-1 1 0" axis="1 0 0" />
+	<rbhingejoint name="hinge_joint_01" body1="crank_shaft" body2="piston_01_rod" point="-0.1 0.2 0" axis="1 0 0" />
+	<rbhingejoint name="hinge_joint_02" body1="piston_01_rod" body2="piston_01" point="-0.1 1.8 0" axis="1 0 0" />
+	<rbslidingjoint name="sliding_joint_01" body1="block" body2="piston_01" point="-0.1 2 0" axis="0 1 0" />
+	<rbhingejoint name="hinge_joint_01" body1="crank_shaft" body2="piston_02_rod" point="0.5 1.8 0" axis="1 0 0" />
+	<rbhingejoint name = "hinge_joint_02" body1="piston_02_rod" body2="piston_02" point="0.5 3.4 0" axis="1 0 0"/>	
+	<rbslidingjoint name="sliding_joint_01" body1="block" body2="piston_02" point="0.5 3.6 0" axis="0 -1 0"/>
+</meq>

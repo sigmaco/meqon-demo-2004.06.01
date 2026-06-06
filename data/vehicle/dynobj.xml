@@ -1,0 +1,56 @@
+<meq version="1.0">
+	
+	<directory name="/boxes1">
+		<frame origin="35.4253 0 -37.4732" rotation="0 0 0">
+			<include url="data/vehicle/boxstack.xml"/>
+		</frame>
+	</directory>
+	
+	<directory name="/boxes2">
+		<frame origin="53.9327 0 -31.2045" rotation="0 0.5 0">
+			<include url="data/vehicle/boxstack.xml"/>
+		</frame>
+	</directory>
+
+	<directory name="/barrels1">
+		<frame origin="45.5655 -0.7 49.6753" rotation="0 0 0">
+			<include url="data/vehicle/barrels.xml"/>
+		</frame>
+	</directory>
+	
+	
+	<directory name="/barrels2">
+		<frame origin="40.2489 -0.7 53.0116" rotation="0 -0.2 0">
+			<include url="data/vehicle/barrels.xml"/>
+		</frame>
+	</directory>	
+
+	
+	<directory name="/barrels3">
+		<frame origin="31.3328 -0.7 54.5201" rotation="0 0.1 0">
+			<include url="data/vehicle/barrels.xml"/>
+		</frame>
+	</directory>
+	
+	<directory name="/barrels4">
+		<frame origin="-40 -0.7 -20" rotation="0 0.4 0">
+			<include url="data/vehicle/barrels.xml"/>
+		</frame>
+	</directory>
+	<directory name="/barrels5">
+		<frame origin="-43 -0.7 -20" rotation="0 0.5 0">
+			<include url="data/vehicle/barrels.xml"/>
+		</frame>
+	</directory>
+	<directory name="/barrels6">
+		<frame origin="-40 -0.7 -15" rotation="0 1.4 0">
+			<include url="data/vehicle/barrels.xml"/>
+		</frame>
+	</directory>
+	<directory name="/barrels7">
+		<frame origin="-42 -0.7 -19" rotation="0 0.1 0">
+			<include url="data/vehicle/barrels.xml"/>
+		</frame>
+	</directory>
+	
+</meq>

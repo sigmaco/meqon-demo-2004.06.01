@@ -1,0 +1,180 @@
+<meq version="1.0">
+	<rbmaterial name="mat" nominalstaticfriction="0.8" nominaldynamicfriction="0.7" nominalrestitution="0.1"/>
+
+	<rbconvexpolyhedrongeometry name="ground_geo">
+		<vertices>
+			-4 -0.1  4
+			 4 -0.1  4
+			-4 -0.1 -4
+			 4 -0.1 -4
+			-4  0.1  4
+			 4  0.1  4
+			-4  0.1 -4
+			 4  0.1 -4
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+		
+	<rbconvexpolyhedrongeometry name="box_geo">
+		<vertices>
+			-0.2 -0.1  0.1
+			 0.2 -0.1  0.1
+			-0.2 -0.1 -0.1
+			 0.2 -0.1 -0.1
+			-0.2  0.1  0.1
+			 0.2  0.1  0.1
+			-0.2  0.1 -0.1
+			 0.2  0.1 -0.1
+		</vertices>
+		<polygons>
+			0 2 3 1 -1
+			4 5 7 6 -1
+			0 1 5 4 -1
+			1 3 7 5 -1
+			3 2 6 7 -1
+			2 0 4 6 -1
+		</polygons>
+	</rbconvexpolyhedrongeometry>	
+
+	<rigidbody name="ground" dynamic="false" type="2">
+		<frame origin="0 -0.5 0" rotation="0 0 0" />
+		<rbelement geometry="ground_geo" material="mat"/>
+	</rigidbody>
+
+	<!-- BALL -->
+
+	<rigidbody name="box1" dynamic="true" type="4" mass="10">
+		<frame origin="-0.3 1 -2"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box2" dynamic="true" type="5" mass="10">
+		<frame origin="0.3 1 -2"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbballjoint name="balljoint1" body1="box1" body2="box2" point="0 1 -2" breakthreshold="5"/>
+
+	<!-- HINGE -->
+
+	<rigidbody name="box3" dynamic="true" type="4" mass="10">
+		<frame origin="-0.3 1 -1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box4" dynamic="true" type="5" mass="10">
+		<frame origin="0.3 1 -1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbhingejoint name="hingejoint1" body1="box3" body2="box4" point="0 1 -1" axis="0 0 1" breakthreshold="5"/>
+
+	<!-- FIXED -->
+
+	<rigidbody name="box5" dynamic="true" type="4" mass="10">
+		<frame origin="-0.3 1 0"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box6" dynamic="true" type="5" mass="10">
+		<frame origin="0.3 1 0"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbfixedjoint name="fixedjoint1" body1="box5" body2="box6" breakthreshold="5"/>
+
+	<!-- FIXED ORIENTATION-->
+
+	<rigidbody name="box7" dynamic="true" type="4" mass="10">
+		<frame origin="-0.3 1 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box8" dynamic="true" type="5" mass="10">
+		<frame origin="0.3 1 1"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbfixedorientationjoint name="fixedorientationjoint1" body1="box7" body2="box8" breakthreshold="2"/>
+
+	<!-- SLIDING -->
+
+	<rigidbody name="box9" dynamic="true" type="4" mass="10">
+		<frame origin="0 0.8 1" rotation="0 0 1.507"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbslidingjoint name="slidingjoint1" body1="ground" body2="box9" point="0 1 0" axis="0 0 1" breakthreshold="100"/>
+
+	<!-- PRISMATIC -->
+
+	<rigidbody name="box10" dynamic="true" type="4" mass="10">
+		<frame origin="-0.3 1 2"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbprismaticjoint name="prismaticjoint1" body1="ground" body2="box10" point="0 1 0" axis="0 0 1" breakthreshold="10"/>
+	<!-- LINEAR LIMIT (on sliding joint) -->
+
+	<rblinearjointlimit name="linearlimit1" body1="ground" body2="box9" point1="0 1 1" point2="0 1 1" maxdistance="1" breakthreshold="100"/>
+
+	<!-- ANGULAR LIMIT (on sliding joint) -->
+
+	<rbangularjointlimit name="angularlimit1" body1="ground" body2="box9" axis1="0 1 0" axis2="0 1 0" maxangle="0.1" breakthreshold="5"/>
+
+	<!-- ANGULAR MOTOR (on sliding joint) -->
+
+	<rbangularmotor name="angularmotor1" body1="ground" body2="box9" axis="0 0 1" angularvelocity="5" maxtorque="20"/>
+
+	<!-- LINEAR MOTOR (on sliding joint) -->
+
+	<rblinearmotor name="linearmotor1" body1="ground" body2="box9" axis="0 0 1" velocity="-1" maxforce="20"/>
+
+	<!-- SPRINGDAMPER -->
+
+	<rigidbody name="box11" dynamic="true" type="4" mass="10">
+		<frame origin="-2 1 0"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbspringdamper name="springdamper1" body1="ground" body2="box11" point1="-2 1 0" point2="-2.2 1 0" k="1000" d="10" restlength="0.2" breaklength="1" mode="stable"/>
+
+	<!-- ANGULARSPRINGDAMPER -->
+
+	<rigidbody name="box12" dynamic="true" type="4" mass="10">
+		<frame origin="2 1 0"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box13" dynamic="true" type="4" mass="10">
+		<frame origin="2.4 1 0"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box14" dynamic="true" type="4" mass="10">
+		<frame origin="2.8 1 0"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rigidbody name="box15" dynamic="true" type="4" mass="10">
+		<frame origin="3.2 1 0"/>
+		<rbelement geometry="box_geo" material="mat"/>
+	</rigidbody>
+
+	<rbhingejoint name="hingejoint2" body1="ground" body2="box12" point="1.8 1 0" axis="0 0 1"/>
+	<rbhingejoint name="hingejoint3" body1="box12" body2="box13" point="2.2 1 0" axis="0 0 1"/>
+	<rbhingejoint name="hingejoint4" body1="box13" body2="box14" point="2.6 1 0" axis="0 0 1"/>
+	<rbhingejoint name="hingejoint5" body1="box14" body2="box15" point="3.0 1 0" axis="0 0 1"/>
+	<rbangularspringdamper name="angularspringdamper1" body1="ground" body2="box12" axis1="0 1 0" axis2="0 1 0" k="50000" d="10" breakangle="11" mode="stable"/>
+	<rbangularspringdamper name="angularspringdamper1" body1="box12" body2="box13" axis1="0 1 0" axis2="0 1 0" k="50000" d="10" breakangle="11" mode="stable"/>
+	<rbangularspringdamper name="angularspringdamper1" body1="box13" body2="box14" axis1="0 1 0" axis2="0 1 0" k="50000" d="10" breakangle="11" mode="stable"/>
+	<rbangularspringdamper name="angularspringdamper1" body1="box14" body2="box15" axis1="0 1 0" axis2="0 1 0" k="50000" d="10" breakangle="11" mode="stable"/>
+
+</meq>
